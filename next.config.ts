@@ -5,15 +5,17 @@ const nextConfig: NextConfig = {
   // worker on some deployments. TypeScript remains available through the
   // separate `npm run type-check` script; production bundling must not hang.
   typescript: { ignoreBuildErrors: true },
-  images: {
-    remotePatterns: [
-      { protocol: "https", hostname: "res.cloudinary.com" },
-      { protocol: "https", hostname: "images.unsplash.com" },
-      { protocol: "https", hostname: "plus.unsplash.com" },
-    ],
-    formats: ["image/avif", "image/webp"],
-    minimumCacheTTL: 86400,
-  },
+images: {
+  loader: "custom",
+  loaderFile: "./lib/cloudinary-loader.ts",
+  remotePatterns: [
+    { protocol: "https", hostname: "res.cloudinary.com" },
+    { protocol: "https", hostname: "images.unsplash.com" },
+    { protocol: "https", hostname: "plus.unsplash.com" },
+  ],
+  formats: ["image/avif", "image/webp"],
+  minimumCacheTTL: 2592000,
+},
 
   // Compress responses
   compress: true,
